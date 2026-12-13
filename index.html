@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Julie & Simon – Notre mariage</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
 :root{
  --cream:#faf8f1;--sage:#82927a;--dark:#465344;
@@ -23,7 +24,7 @@ text-decoration:none;text-transform:uppercase}
 .hero{min-height:94vh;display:flex;flex-direction:column;
 justify-content:center;align-items:center;padding:35px 20px;
 background:linear-gradient(#f7f4e9a8,#f7f4e9b5),
-img src="images/PersonnesDanse.png" center/cover}
+img src="images/PersonnesDanse.PNG" center/cover}
 .eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase}
 h1{font:clamp(75px,13vw,125px) 'Great Vibes',cursive;
 color:#71836b;font-weight:400;margin:25px 0}
@@ -65,14 +66,48 @@ color:white;border:0;font-size:20px;cursor:pointer}
 }
 </style>
 </head>
+
+<script>
+const rsvpForm = document.getElementById("rsvpForm");
+const rsvpButton = document.getElementById("rsvpButton");
+const rsvpStatus = document.getElementById("rsvpStatus");
+
+let rsvpSending = false;
+
+rsvpForm.addEventListener("submit", function () {
+  if (rsvpSending) return;
+
+  rsvpSending = true;
+  rsvpButton.disabled = true;
+  rsvpButton.textContent = "Envoi en cours...";
+  rsvpStatus.textContent = "Merci, votre réponse est en cours d'envoi.";
+});
+
+window.addEventListener("message", function (event) {
+  if (!event.data || event.data.type !== "rsvp-result") return;
+
+  rsvpSending = false;
+  rsvpButton.disabled = false;
+  rsvpButton.textContent = "Envoyer ma réponse";
+
+  if (event.data.success) {
+    rsvpStatus.textContent =
+      "Merci beaucoup ! Votre réponse a bien été enregistrée 💚";
+    rsvpForm.reset();
+  } else {
+    rsvpStatus.textContent =
+      "Une erreur est survenue. Merci de réessayer.";
+  }
+});
+</script>
+
 <body>
 
 <nav>
 <a href="#accueil">Accueil</a>
 <a href="#histoire">Notre invitation</a>
 <a href="#programme">Programme</a>
-<a href="#galerie">Galerie</a>
-<a href="#reponse">RSVP</a>
+<a href="#rsvp">RSVP</a>
 </nav>
 
 <header class="hero" id="accueil">
@@ -105,26 +140,13 @@ pour célébrer notre mariage et partager cette journée inoubliable.</p>
 
 <section class="soft" id="programme">
 <div class="eyebrow">Samedi 7 août 2027</div>
-<h2>Le programme de notre journée</h2>
 <p>Une journée remplie d'amour, de joie et de beaux souvenirs.</p>
 <div class="cards">
 <div class="card">
 <div class="time">15h00</div>
 <div class="ornament">♡</div>
-<h3>La cérémonie</h3>
+<h3>La cérémonie religieuse à l'église de Casteljaloux</h3>
 <p>Le début de notre belle aventure à deux.</p>
-</div>
-<div class="card">
-<div class="time">17h00</div>
-<div class="ornament">❀</div>
-<h3>Le vin d'honneur</h3>
-<p>Un moment de partage et de convivialité.</p>
-</div>
-<div class="card">
-<div class="time">20h00</div>
-<div class="ornament">✧</div>
-<h3>Le dîner & la fête</h3>
-<p>Un repas, des rires et une soirée inoubliable !</p>
 </div>
 </div>
 <div class="ornament">❀</div>
@@ -137,25 +159,68 @@ VOIR L'ITINÉRAIRE
 </a>
 </section>
 
-<section id="reponse">
-<div class="eyebrow">Nous comptons sur vous !</div>
-<h2>Confirmez votre présence</h2>
-<p>Merci de nous répondre avant le 1er juillet 2027.</p>
-<form id="rsvpForm">
-<label>VOTRE NOM ET PRÉNOM</label>
-<input id="name" required placeholder="Votre nom">
-<label>VOTRE RÉPONSE</label>
-<select id="answer">
-<option value="Présent(e)">Oui, avec grand plaisir !</option>
-<option value="Absent(e)">Je ne pourrai malheureusement pas venir</option>
-</select>
-<label>NOMBRE DE PERSONNES</label>
-<input id="guests" type="number" min="1" max="10" value="1" required>
-<label>UN PETIT MOT POUR NOUS (FACULTATIF)</label>
-<textarea id="message" rows="4" placeholder="Votre message..."></textarea>
-<button class="btn" type="submit">ENVOYER MA RÉPONSE</button>
-</form>
+<section id="rsvp" class="rsvp-section">
+  <div class="rsvp-card">
+    <h2>Nous serions heureux de vous compter parmi nous</h2>
+    <p class="rsvp-intro">
+      Merci de nous confirmer votre présence avant le 1er juillet 2027.
+    </p>
+
+    <form
+      id="rsvpForm"
+      action="https://script.google.com/macros/s/AKfycbyYXMtDl0tqhfZX4jZQiFEg15e5CQJ-Uxv8eYlxuWi7Lla61crV5B4T6tzIlLMZH6sKXg/exec"
+      method="POST"
+      target="rsvpFrame"
+    >
+      <label for="nom">Votre nom et prénom *</label>
+      <input id="nom" name="nom" type="text"
+        placeholder="Ex. Marie Dupont" required>
+
+      <label for="presenceVendredi">Serez-vous présents à notre mariage à la mairie le vendredi 6 août ? *</label>
+      <select id="presenceVendredi" name="presenceVendredi" required>
+        <option value="">Choisissez une réponse</option>
+        <option value="Oui, avec plaisir !">Oui, avec grand plaisir !</option>
+        <option value="Non Malheureusement">Non Malheureusement</option>
+      </select>
+
+      <label for="presenceSamedi">Serez-vous présents à notre mariage à l'église le samedi 7 août ? *</label>
+      <select id="presenceSamedi" name="presenceSamedi" required>
+        <option value="">Choisissez une réponse</option>
+        <option value="Oui, avec plaisir !">Oui, avec grand plaisir !</option>
+        <option value="Non Malheureusement">Non Malheureusement</option>
+      </select>
+
+      <label for="presenceDimanche">Serez-vous présents au brunch famille&amis le dimanche 8 août ? *</label>
+      <select id="presenceDimanche" name="presenceDimanche" required>
+        <option value="">Choisissez une réponse</option>
+        <option value="Oui, avec plaisir !">Oui, avec grand plaisir !</option>
+        <option value="Non Malheureusement">Non Malheureusement</option>
+      </select>
+
+      <label for="nombre">Nombre de personnes présentes</label>
+      <select id="nombre" name="nombre">
+        <option value="1">1 personne</option>
+        <option value="2">2 personnes</option>
+        <option value="3">3 personnes</option>
+        <option value="4">4 personnes</option>
+        <option value="5">5 personnes</option>
+        <option value="6">6 personnes</option>
+      </select>
+
+      <label for="message">Un petit mot pour les mariés 💌</label>
+      <textarea id="message" name="message" rows="3"
+        placeholder="Votre message..."></textarea>
+
+      <button id="rsvpButton" type="submit">
+        Envoyer ma réponse
+      </button>
+    </form>
+
+    <iframe name="rsvpFrame" id="rsvpFrame"
+      title="Envoi du formulaire" class="rsvp-frame"></iframe>
+  </div>
 </section>
+
 
 <footer>
 <div class="ornament">❀</div>
@@ -193,19 +258,9 @@ musicButton.addEventListener("click",async()=>{
   try{await music.play();musicButton.textContent="Ⅱ";}
   catch(e){alert("Ajoutez votre fichier musique.mp3 au dossier du site.");}
  }else{music.pause();musicButton.textContent="♫";}
+
 });
 
-document.getElementById("rsvpForm").addEventListener("submit",e=>{
- e.preventDefault();
- const subject=encodeURIComponent("Réponse mariage Julie & Simon");
- const body=encodeURIComponent(
- "Nom : "+document.getElementById("name").value+
- "\nRéponse : "+document.getElementById("answer").value+
- "\nNombre de personnes : "+document.getElementById("guests").value+
- "\nMessage : "+document.getElementById("message").value
- );
- window.location.href="mailto:vigneausimon@hotmail.fr?subject="+subject+"&body="+body;
-});
 </script>
 </body>
 </html>
