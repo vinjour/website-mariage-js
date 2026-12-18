@@ -168,7 +168,7 @@ VOIR L'ITINÉRAIRE
 
     <form
       id="rsvpForm"
-      action="https://script.google.com/macros/s/AKfycbyYXMtDl0tqhfZX4jZQiFEg15e5CQJ-Uxv8eYlxuWi7Lla61crV5B4T6tzIlLMZH6sKXg/exec"
+      action="https://script.google.com/macros/s/AKfycbx5pCymEkIj6TWYf9yU5hCwIi6-ARe85BocHwbj0v0dYrhQlybsb7pkB7avdxDh2KVSkw/exec"
       method="POST"
       target="rsvpFrame"
     >
@@ -176,26 +176,14 @@ VOIR L'ITINÉRAIRE
       <input id="nom" name="nom" type="text"
         placeholder="Ex. Marie Dupont" required>
 
-      <label for="presenceVendredi">Serez-vous présents à notre mariage à la mairie le vendredi 6 août ? *</label>
-      <select id="presenceVendredi" name="presenceVendredi" required>
+
+      <label for="presence">Serez-vous présents à notre mariage à le samedi 7 août ? *</label>
+      <select id="presence" name="presence" required>
         <option value="">Choisissez une réponse</option>
         <option value="Oui, avec plaisir !">Oui, avec grand plaisir !</option>
         <option value="Non Malheureusement">Non Malheureusement</option>
       </select>
 
-      <label for="presenceSamedi">Serez-vous présents à notre mariage à l'église le samedi 7 août ? *</label>
-      <select id="presenceSamedi" name="presenceSamedi" required>
-        <option value="">Choisissez une réponse</option>
-        <option value="Oui, avec plaisir !">Oui, avec grand plaisir !</option>
-        <option value="Non Malheureusement">Non Malheureusement</option>
-      </select>
-
-      <label for="presenceDimanche">Serez-vous présents au brunch famille&amis le dimanche 8 août ? *</label>
-      <select id="presenceDimanche" name="presenceDimanche" required>
-        <option value="">Choisissez une réponse</option>
-        <option value="Oui, avec plaisir !">Oui, avec grand plaisir !</option>
-        <option value="Non Malheureusement">Non Malheureusement</option>
-      </select>
 
       <label for="nombre">Nombre de personnes présentes</label>
       <select id="nombre" name="nombre">
@@ -210,6 +198,13 @@ VOIR L'ITINÉRAIRE
       <label for="message">Un petit mot pour les mariés 💌</label>
       <textarea id="message" name="message" rows="3"
         placeholder="Votre message..."></textarea>
+
+      <!-- Champ anti-spam invisible -->
+      <div class="rsvp-trap" aria-hidden="true">
+        <label for="website">Ne pas remplir</label>
+        <input id="website" name="website" type="text" tabindex="-1"
+          autocomplete="off">
+      </div>
 
       <button id="rsvpButton" type="submit">
         Envoyer ma réponse
