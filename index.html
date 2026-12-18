@@ -67,40 +67,6 @@ color:white;border:0;font-size:20px;cursor:pointer}
 </style>
 </head>
 
-<script>
-const rsvpForm = document.getElementById("rsvpForm");
-const rsvpButton = document.getElementById("rsvpButton");
-const rsvpStatus = document.getElementById("rsvpStatus");
-
-let rsvpSending = false;
-
-rsvpForm.addEventListener("submit", function () {
-  if (rsvpSending) return;
-
-  rsvpSending = true;
-  rsvpButton.disabled = true;
-  rsvpButton.textContent = "Envoi en cours...";
-  rsvpStatus.textContent = "Merci, votre réponse est en cours d'envoi.";
-});
-
-window.addEventListener("message", function (event) {
-  if (!event.data || event.data.type !== "rsvp-result") return;
-
-  rsvpSending = false;
-  rsvpButton.disabled = false;
-  rsvpButton.textContent = "Envoyer ma réponse";
-
-  if (event.data.success) {
-    rsvpStatus.textContent =
-      "Merci beaucoup ! Votre réponse a bien été enregistrée 💚";
-    rsvpForm.reset();
-  } else {
-    rsvpStatus.textContent =
-      "Une erreur est survenue. Merci de réessayer.";
-  }
-});
-</script>
-
 <body>
 
 <nav>
@@ -147,6 +113,10 @@ pour célébrer notre mariage et partager cette journée inoubliable.</p>
 <div class="ornament">♡</div>
 <h3>La cérémonie religieuse à l'église de Casteljaloux</h3>
 <p>Le début de notre belle aventure à deux.</p>
+<a class="btn" target="_blank" rel="noopener"
+href="https://www.google.com/maps/place/%C3%89glise+Notre-Dame+de+l'Assomption+de+Casteljaloux/@44.3109026,0.0368812,13z/data=!4m10!1m2!2m1!1s%C3%A9glise+de+casteljaloux!3m6!1s0x12aa7bed86080fad:0x46227ebdfe54dae6!8m2!3d44.3138644!4d0.0904857!15sChfDqWdsaXNlIGRlIGNhc3RlbGphbG91eFoZIhfDqWdsaXNlIGRlIGNhc3RlbGphbG91eJIBBmNodXJjaJoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VOYWR6bFRVbTluUlJBQuABAPoBBQiYBRBA!16s%2Fg%2F11vgx_q8t?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">
+VOIR L'ITINÉRAIRE
+</a>
 </div>
 </div>
 <div class="ornament">❀</div>
@@ -209,10 +179,16 @@ VOIR L'ITINÉRAIRE
       <button id="rsvpButton" type="submit">
         Envoyer ma réponse
       </button>
+      
+      <p id="rsvpStatus" role="status" aria-live="polite"></p>
     </form>
 
-    <iframe name="rsvpFrame" id="rsvpFrame"
-      title="Envoi du formulaire" class="rsvp-frame"></iframe>
+    <iframe
+      name="rsvpFrame"
+      id="rsvpFrame"
+      title="Envoi du formulaire"
+      class="rsvp-frame">
+    </iframe>
   </div>
 </section>
 
@@ -223,11 +199,6 @@ VOIR L'ITINÉRAIRE
 <p>07 août 2027 · Pour toujours</p>
 <p>Merci de faire partie de notre histoire ♡</p>
 </footer>
-
-<audio id="music" loop>
-<source src="musique.mp3" type="audio/mpeg">
-</audio>
-<button class="music" id="musicButton" aria-label="Activer la musique">♫</button>
 
 <script>
 const wedding = new Date("2027-08-07T15:00:00").getTime();
@@ -246,13 +217,54 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-const music=document.getElementById("music");
-const musicButton=document.getElementById("musicButton");
-musicButton.addEventListener("click",async()=>{
- if(music.paused){
-  try{await music.play();musicButton.textContent="Ⅱ";}
-  catch(e){alert("Ajoutez votre fichier musique.mp3 au dossier du site.");}
- }else{music.pause();musicButton.textContent="♫";}
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("rsvpForm");
+  const button = document.getElementById("rsvpButton");
+  const status = document.getElementById("rsvpStatus");
+  const frame = document.getElementById("rsvpFrame");
+
+  if (!form || !button || !status || !frame) {
+    console.error("Éléments RSVP introuvables.");
+    return;
+  }
+
+  let sending = false;
+  let submitted = false;
+
+  frame.addEventListener("load", function () {
+
+    if (!sending || !submitted) return;
+
+    sending = false;
+    submitted = false;
+
+    button.disabled = false;
+    button.textContent = "Envoyer ma réponse";
+
+    status.textContent =
+      "Merci beaucoup ! Votre réponse a bien été enregistrée 💚";
+
+    form.reset();
+  });
+
+  form.addEventListener("submit", function () {
+
+    if (sending) return;
+
+    sending = true;
+    submitted = true;
+
+    button.disabled = true;
+    button.textContent = "Envoi en cours...";
+
+    status.textContent =
+      "Merci, votre réponse est en cours d'envoi.";
+
+  });
 
 });
 
